@@ -2,21 +2,17 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23C93A26%22/%3E%3Cpath%20d%3D%22M16%2046V19l16%2017%2016-17v27%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
-<title>Master Talk | Christopher Kent Pratama</title>
 <meta name="google-site-verification" content="4efvytF18ctGxYxUzvZtwNHm6iI9uH-2c6iumPhC-6A" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
+<title>Master Talk | Christopher Kent Pratama</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Master Talk melatih public speaking lewat topik acak yang kamu pelajari sendiri, lalu jelaskan sampai waktu habis. Dibuat oleh Christopher Kent Pratama.">
 <meta name="author" content="Christopher Kent Pratama">
 <meta property="og:title" content="Master Talk | Christopher Kent Pratama">
 <meta property="og:description" content="Latih public speaking dengan topik acak yang kamu pelajari sendiri.">
-<link rel="canonical" href="https://kentpratama.github.io/Master-Talk/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://kentpratama.github.io/Master-Talk/">
-<meta property="og:site_name" content="Master Talk">
-<meta property="og:locale" content="id_ID">
-<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap">
 <style>
 /* Master Talk: gaya poster panggung. Kertas krem, tepi tebal, bayangan keras, huruf besar. Tema warna mengikuti pilihan pengguna. */
@@ -569,6 +565,9 @@ details[open]{border-color:var(--ink)}
 @media (max-width:900px){.band{padding-block:44px}.hero{padding-block:30px 40px}.step{border-bottom:1px solid var(--bd)}.actions{border-top:1px solid var(--bd)}}
 .herodemo .rw.cur{font-size:clamp(1.6rem,3.2vw,2.3rem)}
 .herodemo .rows{min-height:13rem}
+.flinks{display:flex; gap:18px}
+.flinks a{text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; text-decoration-color:var(--accent)}
+.flinks a:hover{color:var(--accent)}
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Master Talk", "url": "https://kentpratama.github.io/Master-Talk/", "author": {"@type": "Person", "name": "Christopher Kent Pratama", "url": "https://kentpratama.github.io/Master-Talk/", "sameAs": ["https://github.com/kentpratama", "https://www.linkedin.com/in/christopher-kent-pratama/"]}}</script>
@@ -726,7 +725,7 @@ details[open]{border-color:var(--ink)}
 
   <footer class="foot"><div class="in">
     <div class="wordmark" aria-hidden="true">Master Talk</div>
-    <div class="footrow"><span>Dibuat oleh Christopher Kent Pratama</span></div>
+    <div class="footrow"><span>Dibuat oleh Christopher Kent Pratama</span><span class="flinks"><a href="https://www.linkedin.com/in/christopher-kent-pratama/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/kentpratama" target="_blank" rel="me noopener">GitHub</a></span></div>
     <p class="small">Topik cuma berupa judul. Cek faktanya dari sumber yang kamu percaya, ya.</p>
   </div></footer>
 </div>
@@ -987,7 +986,7 @@ details[open]{border-color:var(--ink)}
     $$('.sw').forEach(b => { const a = ACCENTS[b.dataset.acc]; b.style.background = isDark() ? a.d[0] : a.l[0]; });
     try{
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="' + A.l[0] + '"/><path d="M16 46V19l16 17 16-17v27" fill="none" stroke="' + A.l[1] + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      let lk = document.querySelector('link[rel="icon"]'); if(!lk){ lk = document.createElement('link'); lk.rel = 'icon'; document.head.appendChild(lk); }
+      let lk = document.querySelector('link[data-dyn]'); if(!lk){ lk = document.createElement('link'); lk.rel = 'icon'; lk.type = 'image/svg+xml'; lk.setAttribute('data-dyn', '1'); document.head.appendChild(lk); }
       lk.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
     }catch(e){}
   }
