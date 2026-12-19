@@ -549,7 +549,6 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 .sw span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .sw:hover{border-color:var(--bd)}
 .sw[aria-pressed="true"]{outline:none; border-color:var(--c); background:color-mix(in srgb,var(--c) 12%,var(--surface)); box-shadow:0 0 0 1px var(--c)}
-@media (max-width:420px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* v5 */
 .sound .tryb{width:52px; padding:0; display:grid; place-items:center; color:var(--accent)}
@@ -568,6 +567,65 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 .dtile.danger:hover .dico{background:rgba(255,255,255,.2)}
 .dnote{text-align:center; padding-top:2px}
 @media (max-width:360px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* v6 */
+.hero{border-bottom:1px solid var(--line)}
+.herodemo .reel{border-color:var(--bd)}
+.daily{background:var(--bg2); border-bottom:1px solid var(--line); padding-block:28px}
+.dailyin{margin:0; border-color:var(--bd); background:var(--surface); box-shadow:var(--sh-md)}
+#cara-main{background:var(--bg)}
+.wordmark{background:linear-gradient(180deg,var(--ink) 10%,color-mix(in srgb,var(--ink) 8%,var(--bg)) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.06em}
+.faqwrap{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr); gap:56px; align-items:start}
+.faqside{position:sticky; top:96px; display:flex; flex-direction:column; gap:28px}
+.faqside .sh{margin-bottom:0}
+.faqdeco{position:relative; height:190px; border-radius:var(--r3); border:1px solid var(--line); background:radial-gradient(80% 90% at 30% 20%,var(--glow),transparent 70%),var(--surface); overflow:hidden; display:grid; place-items:center}
+.faqdeco::before,.faqdeco::after{content:""; position:absolute; border-radius:50%; border:1.5px dashed color-mix(in srgb,var(--accent) 40%,transparent)}
+.faqdeco::before{width:240px; height:240px}
+.faqdeco::after{width:150px; height:150px; border-style:solid; border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.faqdeco span{position:relative; z-index:1; font:800 7rem/1 var(--f-display); color:var(--accent); filter:drop-shadow(0 10px 30px var(--glow)); transform:rotate(-8deg)}
+.faqcta{display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:20px; border-radius:var(--r2); border:1px solid var(--line); background:var(--surface); box-shadow:var(--sh-sm)}
+.faqcta b{font:700 1.1rem var(--f-display)}
+.faqcta p{color:var(--muted); font-size:.95rem; margin-bottom:6px}
+.faq{max-width:none; counter-reset:q}
+.faq details{counter-increment:q; position:relative; padding:2px 22px 2px 20px; overflow:hidden}
+.faq details::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent); transform:scaleY(0); transform-origin:top; transition:transform .25s ease}
+.faq details[open]::before{transform:scaleY(1)}
+.faq summary{justify-content:flex-start; gap:14px}
+.faq summary::before{content:counter(q,decimal-leading-zero); flex:none; font:600 .8rem var(--f-mono); color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); padding:4px 8px; border-radius:8px}
+.faq summary::after{margin-left:auto}
+.faq details p{padding-left:calc(2.6rem + 14px)}
+@media (max-width:900px){
+  .faqwrap{grid-template-columns:minmax(0,1fr); gap:28px}
+  .faqside{display:contents}
+  .faqside .sh{order:1} .faqdeco{order:2} .faq{order:3} .faqcta{order:4}
+  .faqdeco{height:130px}
+  .faqdeco::before{width:170px; height:170px} .faqdeco::after{width:105px; height:105px}
+  .faqdeco span{font-size:5rem}
+  .daily{padding-block:24px}
+  .herodemo .reel{box-shadow:var(--sh-lg)}
+  .faq details p{padding-left:0}
+}
+
+/* v7 */
+.sound{align-items:center; gap:10px}
+.sound .pick{height:56px; min-height:56px; padding:0 16px; flex:1 1 0; min-width:0}
+.sound .pick .stx{overflow:hidden}
+.sound .pick b{white-space:nowrap}
+.sound .pick small{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sound .tryb{flex:none; width:56px; height:56px; min-width:56px; min-height:56px; aspect-ratio:1/1; padding:0; border-radius:var(--r); display:grid; place-items:center}
+.sound .tryb svg{width:22px; height:22px; display:block}
+@media (max-width:560px){
+  .sheetbody{padding:16px 14px calc(24px + env(safe-area-inset-bottom,0px)); gap:22px}
+  .srow{padding:14px}
+  .sound .pick small{display:none}
+  .sound .pick{height:52px; min-height:52px}
+  .sound .tryb{width:52px; height:52px; min-width:52px; min-height:52px}
+  .swatches{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .sw{flex-direction:column; justify-content:center; gap:7px; min-height:72px; padding:10px 6px; text-align:center; font-size:.85rem}
+  .sw i{width:28px; height:28px}
+  .sw span{max-width:100%}
+  .seg .opt{font-size:.88rem; padding:6px 2px}
+}
 </style>
 </head>
 <body>
@@ -609,7 +667,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         </div>
         <div class="herodemo" aria-hidden="true">
           <div class="reel">
-            <p class="eyebrow" id="hero-label">Contoh undian</p>
+            <p class="eyebrow" id="hero-label">Contoh Topik</p>
             <div class="rows">
               <div class="rw side" id="h-prev"></div>
               <div class="rw cur" id="h-cur">?</div>
@@ -662,8 +720,17 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 
     <section class="band" id="pertanyaan">
       <div class="in">
-        <div class="sh"><span class="sn">04</span><h2>Pertanyaan</h2><p class="muted sub">Yang sering ditanyain.</p></div>
-        <div class="faq">
+        <div class="faqwrap">
+          <aside class="faqside">
+            <div class="sh"><span class="sn">04</span><h2>Pertanyaan</h2><p class="muted sub">Yang sering ditanyain.</p></div>
+            <div class="faqdeco" aria-hidden="true"><span>?</span></div>
+            <div class="faqcta">
+              <b>Belum ketemu jawabannya?</b>
+              <p>Cara paling cepat buat paham: langsung coba satu putaran.</p>
+              <button class="btn btn-primary btn-sm" type="button" data-act="play">Coba Sekarang</button>
+            </div>
+          </aside>
+          <div class="faq">
           <details><summary>Apa itu Master Talk?</summary><p>Tempat latihan ngomong di depan orang. Kamu dapat topik acak, belajar sendiri, lalu menjelaskannya keras-keras sampai waktu habis. Lama-lama kamu jadi makin lancar.</p></details>
           <details><summary>Apakah Master Talk ngasih materinya?</summary><p>Nggak. Kamu cuma dikasih judul topik. Mencari bahan sendiri itu bagian dari latihan, sekalian kamu belajar hal baru sebelum membahasnya.</p></details>
           <details><summary>Urutan latihannya gimana?</summary><p>Pilih durasi, waktu belajar, dan jenis topik, tekan Putar, pelajari materinya kalau mau, lalu tekan Mulai Bicara. Setelah hitung mundur, timer jalan sampai habis. Mau selesai lebih awal? Tekan Spasi atau tombol Selesai.</p></details>
@@ -673,6 +740,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
           <details><summary>Apakah topiknya bisa habis?</summary><p>Nggak bakal terasa. Topik yang sudah keluar disembunyikan sampai semua topik di jenis pilihanmu kebagian, baru daftarnya diulang dari awal.</p></details>
           <details><summary>Bisa dipakai di HP?</summary><p>Bisa banget. Tampilan menyesuaikan layar, dan tombol Putar serta Mulai Bicara selalu ada di bagian bawah. Di komputer, tekan Spasi untuk lanjut atau mengakhiri lebih cepat.</p></details>
           <details><summary>Siapa yang bikin Master Talk?</summary><p>Christopher Kent Pratama, yang pengen punya tempat latihan bicara yang simpel dan nggak ribet.</p></details>
+          </div>
         </div>
       </div>
     </section>
